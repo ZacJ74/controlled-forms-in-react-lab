@@ -40,3 +40,97 @@
 .read-the-docs {
   color: #888;
 }
+
+/* --- Custom Styles for Bookshelf Component --- */
+
+/* 1. Main Container: Use flex to arrange form and cards horizontally */
+.bookshelfDiv {
+  display: flex;
+  justify-content: center; /* Center the entire bookshelf content */
+  align-items: flex-start; /* Align items to the top */
+  gap: 40px; /* Space between the form and the book cards */
+  max-width: 1000px;
+  margin: 20px auto;
+  text-align: left; /* Reset text alignment for content inside */
+}
+
+/* 2. Form Styling */
+.formDiv {
+  flex: 0 0 300px; /* Fix the form width */
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.formDiv div {
+  margin-bottom: 15px;
+}
+
+.formDiv label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+/* 🐛 Fix Input Overflow and Styling 🐛 */
+.formDiv input[type="text"] {
+  /* Make input take up 100% of its parent div width */
+  width: 100%;
+  /* Crucial: ensures padding/border are included in the 100% width, preventing overflow */
+  box-sizing: border-box; 
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1em;
+}
+
+/* 🌈 Fix Button Color and Style 🌈 */
+.formDiv button[type="submit"] {
+  /* Purple color as requested */
+  background-color: #6a0dad; 
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-size: 1em;
+  width: 100%;
+  transition: background-color 0.2s;
+}
+
+.formDiv button[type="submit"]:hover {
+  background-color: #58008b;
+}
+
+/* 3. Book Card Display Area */
+.bookCardsDiv {
+  flex: 1; /* Allows the card area to take the remaining space */
+  display: flex;
+  flex-wrap: wrap; /* Allows cards to wrap to the next line */
+  gap: 15px;
+  padding: 10px;
+}
+
+.bookCard {
+  /* Ensure a minimum width for the cards */
+  width: 200px; 
+  min-height: 100px;
+  padding: 15px;
+  border: 2px solid #007bff; /* A distinct border color */
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.bookCard h4 {
+  margin-top: 0;
+  margin-bottom: 5px;
+  color: #007bff;
+}
+
+.bookCard p {
+  margin: 0;
+  font-size: 0.9em;
+  color: #555;
+}
